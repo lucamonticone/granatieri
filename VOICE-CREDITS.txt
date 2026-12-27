@@ -1,0 +1,10 @@
+GRANATIERI · Italian dialogue
+
+Original fictional dialogue synthesized offline with Piper 1.9.2.
+Voice model: it_IT-paola-medium (Hi-Fi TTS 92 revision).
+Model card: https://huggingface.co/rhasspy/piper-voices/blob/main/it/it_IT/paola/medium/MODEL_CARD
+Italian dataset: OHF Voice, CC0, https://github.com/OHF-Voice/voice-datasets
+Base dataset: Hi-Fi Multi-Speaker English TTS Dataset, reader 92 (Cori Samuel).
+Credit: Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg and Yang Zhang.
+Dataset: https://www.openslr.org/109/ · CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+The game uses generated speech with tempo and pitch adjustments. It carries no recordings from the datasets.

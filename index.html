@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <title>GRANATIERI — Monte Cengio, 1916</title>
+  <link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/index-_BgVdCJD.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-GnNjyfAu.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-rn6U6euY.css">
+</head>
+<body>
+  <canvas id="view" aria-label="Monte Cengio"></canvas>
+  <div id="grain"></div>
+  <div id="veil"></div>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="playIcon" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 3 21 12 5 21Z"/></symbol>
+    <symbol id="gear" viewBox="0 0 24 24"><path d="M10 2h4l.7 2.7 2.4 1.4 2.6-.7 2 3.5-2 2v2.2l2 2-2 3.5-2.6-.7-2.4 1.4L14 22h-4l-.7-2.7-2.4-1.4-2.6.7-2-3.5 2-2v-2.2l-2-2 2-3.5 2.6.7 2.4-1.4z"/><circle cx="12" cy="12" r="3.7"/></symbol>
+    <symbol id="keys" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="1"/><path d="M4 9h2m2 0h2m2 0h2m2 0h3m-15 3h3m2 0h2m2 0h2m2 0h3M7 15h10"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="off" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m-6 0 6-6"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 5l10 8L22 5M2 19l7-7m13 7-7-7"/></symbol>
+    <symbol id="retryIcon" viewBox="0 0 24 24"><path d="M5 7a9 9 0 1 1-1 9M4 2v6h6"/></symbol>
+    <symbol id="pauseIcon" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+    <symbol id="clockIcon" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M12 14V8m-3-6h6m-3 0v4m6 2 3-3"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M1 12Q12-3 23 12 12 27 1 12Z"/><circle cx="12" cy="12" r="3.3"/></symbol>
+  </svg>
+  <main id="home">
+    <div class="brand">
+      <svg class="crest" viewBox="0 0 196 50" fill="currentColor" aria-hidden="true">
+        <path d="M6 38 62 13 79 21 106 1 132 22 149 15 190 38 150 20 154 27 136 25 162 39 134 31 122 22 114 20 105 5 103 18 98 15 88 30 88 20 71 33 76 25 62 17 51 24 56 24 41 32 49 25Z"/>
+        <path d="m47 38 15-17-2 9 7-4 5 5-11 1-8 7Zm28 3 23-22-5 12 7-6-4 9 11 7-12-4-7 3 3-7Zm36-23 4 10 13 10-12-4-10-12 5 3Zm21 20-8-10 23 13Zm-103 6 34-3 9 3 23-2 21 2 11-2 46 2-66 3Z"/>
+      </svg>
+      <h1>Granatieri</h1>
+      <div class="year"><i></i>1915&nbsp; – &nbsp;1918<i></i></div>
+      <div class="tagline">Every Man Has a Story</div>
+    </div>
+    <label id="battle-menu" hidden>Inizia come <select id="battle-start" aria-label="Personaggio iniziale"></select></label>
+    <nav>
+      <button id="play" class="primary" data-act="play"><svg><use href="#playIcon"/></svg>Play</button>
+      <button data-act="settings"><svg><use href="#gear"/></svg>Settings</button>
+      <button data-act="controls"><svg><use href="#keys"/></svg>Controls</button>
+    </nav>
+    <a id="battle-legacy" href="?mode=courier" hidden>Missione corriere V6.1</a>
+  </main>
+  <footer id="footer"><div><b class="flag"></b>Monte Cengio, 1916</div>
+    <button class="small" id="soundButton" data-act="mute" aria-label="Mute"><svg><use href="#sound"/></svg></button>
+  </footer>
+  <aside id="panel" hidden>
+    <div class="sheet">
+      <div class="eyebrow" id="kicker"></div>
+      <h2 id="heading"></h2>
+      <section id="settings" hidden>
+        <label>Graphics<select id="quality"><option value="medium">Medium</option><option value="low">Low</option></select></label>
+        <label>Field of view<input id="fov" type="range" min="55" max="95"><output></output></label>
+        <label>Sensitivity<input id="sensitivity" type="range" min=".2" max="3" step=".05"><output></output></label>
+        <label>Volume<input id="volume" type="range" min="0" max="1" step=".01"><output></output></label>
+        <label>Italian dialogue<input id="dialogueVolume" type="range" min="0" max="1" step=".01"><output></output></label>
+        <label>Effects<input id="effectsVolume" type="range" min="0" max="1" step=".01"><output></output></label>
+        <label>Ambience<input id="ambienceVolume" type="range" min="0" max="1" step=".01"><output></output></label>
+        <label>Mute<input type="checkbox" id="mute"></label>
+        <label>Reduced camera motion<input type="checkbox" id="reduced"></label>
+        <label>Reduce blood effects<input type="checkbox" id="reducedBlood"></label>
+        <label>Reduce flashes<input type="checkbox" id="lowFlash"></label>
+        <label>Gentler battle sounds<input type="checkbox" id="softAudio"></label>
+        <label>English subtitles<input type="checkbox" id="english"></label>
+        <label>Competitive · fixed events on restart<input type="checkbox" id="competitive"></label>
+      </section>
+      <section id="controls" hidden>
+        <div class="keys">
+          <span>Move / run</span><kbd>W A S D</kbd><span>Look</span><kbd>Mouse / drag</kbd>
+          <span>Walk</span><kbd>Q</kbd><span>Sprint</span><kbd>Shift</kbd>
+          <span>Jump</span><kbd>Space</kbd><span>Slide at speed</span><kbd>Ctrl</kbd>
+          <span>Crouch</span><kbd>C</kbd><span>Prone</span><kbd>Z</kbd>
+          <span>Interact</span><kbd id="key-interact">E</kbd><span>Restart</span><kbd>R</kbd>
+          <span>Aim / fire</span><kbd>RMB / LMB</kbd><span>Alternate aim / fire</span><kbd id="key-alt-fire">V / F</kbd>
+          <span>Reload</span><kbd>X</kbd><span>Bandage</span><kbd>B</kbd>
+          <span>Bayonet (Battle Mode)</span><kbd>G</kbd><span>Melee (Battle Mode)</span><kbd>E</kbd>
+          <span>Pause</span><kbd>Esc</kbd>
+        </div>
+        <p id="battle-controls" hidden>Presentati alla compagnia e segui la battaglia. F serve a parlare, dare aiuto o consegnare l’ordine. Le istruzioni compaiono vicino ai compagni.</p>
+        <p id="courier-controls">Take Ferri’s withdrawal order and deliver it to Captain Serra of the Second Granatieri. You have two bandages. Firing is optional.</p>
+        <p class="touch">Drag left to move, right to look. Tap Stance to cycle through crouch, prone and standing.</p>
+      </section>
+      <section id="outcome" hidden>
+        <p id="quote"></p>
+        <div class="eyebrow" id="character"></div>
+        <div class="times"><span>Time<strong id="finalTime"></strong></span><span>Personal best<strong id="best"></strong></span></div>
+        <p id="runStats"></p>
+        <div id="runSplits"></div>
+        <div id="record" class="eyebrow">New personal best</div>
+      </section>
+      <section id="battle-result" hidden>
+        <p id="battle-summary"></p>
+        <p id="battle-disclaimer"></p>
+        <div id="battle-stats"></div>
+        <ul id="battle-tasks"></ul>
+        <section id="battle-members" aria-label="Memoriale della compagnia"></section>
+        <p id="battle-closing"></p>
+      </section>
+      <section id="choose-start" hidden>
+        <label>Inizia come <select id="battle-restart" aria-label="Personaggio per il nuovo tentativo"></select></label>
+      </section>
+      <nav id="actions"></nav>
+    </div>
+  </aside>
+  <aside id="farewell" hidden aria-labelledby="fall-name">
+    <div class="sheet">
+      <div class="eyebrow">Monte Cengio · 30 maggio 1916</div>
+      <h2 id="fall-name"></h2>
+      <p class="life-dates" id="fall-born"></p>
+      <p><span id="fall-person"></span><br><span id="fall-regiment"></span></p>
+      <p id="fall-lines"></p>
+      <p class="eyebrow" id="fall-continue"></p>
+      <nav id="fall-actions"></nav>
+    </div>
+  </aside>
+  <aside id="history" hidden aria-labelledby="history-title"></aside>
+  <div id="hud" hidden>
+    <div id="shock"></div>
+    <div class="objective"><div class="eyebrow" id="scene-kicker">Ordini sotto il fuoco</div><div class="company-meta" id="company-hud" hidden></div><div id="objective"></div></div>
+    <div class="chrono"><svg><use href="#clockIcon"/></svg><time></time>
+      <button class="small" data-act="restart" aria-label="Restart"><svg><use href="#retryIcon"/></svg></button>
+      <button class="small" data-act="pause" aria-label="Pause"><svg><use href="#pauseIcon"/></svg></button>
+    </div>
+    <div id="waypoint"><svg><use href="#mail"/></svg><span></span></div>
+    <div id="dot"></div>
+    <div id="danger"></div>
+    <div id="weapon"><small>CARCANO MOD. 91</small> <strong id="ammo"></strong><small id="reload"></small></div>
+    <div id="wound"></div>
+    <div class="status">
+      <div id="health"></div>
+      <div id="stance"></div>
+      <div class="bar"><i id="stamina"></i></div>
+      <span>Stamina</span>
+    </div>
+    <div id="stealth"><div><svg><use href="#eye"/></svg><span></span></div><div class="bar"><i id="alert"></i></div></div>
+    <div id="talk"></div>
+    <div id="hint"></div>
+    <div id="touch" class="touch">
+      <div id="joystick"><i></i></div>
+      <button data-touch="sprint">Sprint</button>
+      <button data-touch="jump">Jump</button>
+      <button data-touch="stance">Stance</button>
+      <button data-touch="interact">Use</button>
+      <button data-touch="bayonet" hidden>Bayonet</button>
+      <button data-touch="melee" hidden>Melee</button>
+      <button data-touch="aim">Aim</button>
+      <button data-touch="fire">Fire</button>
+      <button data-touch="reload">Load</button>
+      <button data-touch="bandage">Aid</button>
+    </div>
+  </div>
+</body>
+</html>
